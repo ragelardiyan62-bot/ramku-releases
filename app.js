@@ -4,7 +4,7 @@
 const WA_NUMBER = "628159910427"; // Tampilan: 0815-9910-427
 const WA_DISPLAY = "0815-9910-427";
 // Tempel URL rilis GitHub Releases (.exe atau /releases/latest) Anda di bawah ini:
-const DOWNLOAD_URL = "https://github.com/ragelardiyan62-bot/ramku-releases/releases/latest";
+const DOWNLOAD_URL = "https://github.com/ragelardiyan62-bot/ramku-releases/releases/download/v1.0.0/RAMku_1.0.0_x64-setup.exe";
 const VERSION = "v1.0.0";
 
 const PLANS = {
