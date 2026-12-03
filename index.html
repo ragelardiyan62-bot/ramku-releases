@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAMku — Aplikasi Kasir & Timbangan Sawit Offline untuk Windows</title>
+  <meta name="description" content="Aplikasi desktop Windows 100% offline untuk peron dan RAM sawit. Baca timbangan RS-232 langsung, cetak struk 58mm/80mm, kelola talangan dan piutang petani. Beli putus mulai Rp 500.000.">
+  <meta property="og:title" content="RAMku — Aplikasi Kasir & Timbangan Sawit Offline">
+  <meta property="og:description" content="Baca timbangan digital RS-232, potong talangan otomatis, cetak struk thermal 58mm/80mm. 100% offline, beli putus tanpa langganan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/poster.png">
+  <meta name="theme-color" content="#0F5132">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand" aria-label="RAMku Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 8h14"></path>
+            <path d="M7 8l-2 7h4l-2-7z"></path>
+            <path d="M17 8l-2 7h4l-2-7z"></path>
+            <path d="M8 21h8"></path>
+          </svg>
+        </span>
+        <span class="brand-name">RAMku</span>
+        <span class="brand-version mono" data-version>v0.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#demo">Demo</a>
+        <a href="#harga">Harga</a>
+        <a href="#aktivasi">Cara Aktivasi</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost btn-sm" data-wa-direct target="_blank" rel="noopener noreferrer">
+          Chat WA
+        </a>
+        <a href="#" class="btn btn-primary btn-sm" data-download-link target="_blank" rel="noopener noreferrer">
+          Download Trial
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#fitur" class="mobile-link">Fitur</a>
+        <a href="#demo" class="mobile-link">Demo</a>
+        <a href="#harga" class="mobile-link">Harga</a>
+        <a href="#aktivasi" class="mobile-link">Cara Aktivasi</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
+        <div class="mobile-menu-cta">
+          <a href="#" class="btn btn-primary btn-block" data-download-link target="_blank" rel="noopener noreferrer">
+            Download Gratis (Trial 14 Hari)
+          </a>
+          <a href="#" class="btn btn-outline btn-block" data-wa-direct target="_blank" rel="noopener noreferrer">
+            Chat WhatsApp (<span data-wa-display>0815-9910-427</span>)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>100% Offline &bull; Beli Putus Tanpa Langganan &bull; Windows 10/11</span>
+          </div>
+
+          <h1 class="hero-title">
+            Aplikasi Kasir &amp; Timbangan RAM Sawit yang Jalan Lancar Tanpa Internet
+          </h1>
+
+          <p class="hero-subtitle">
+            Baca berat timbangan digital RS-232 otomatis, potong talangan petani langsung saat bayar, dan cetak struk thermal 58mm/80mm dalam hitungan detik. Semua data tersimpan aman di komputer peron Anda.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#" class="btn btn-primary btn-lg" data-download-link target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Gratis (Trial 14 Hari)
+            </a>
+            <a href="#" class="btn btn-outline btn-lg" data-wa-direct target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Pesan / Tanya via WhatsApp (<span data-wa-display>0815-9910-427</span>)
+            </a>
+          </div>
+
+          <p class="hero-note">
+            Installer ringan Windows 64-bit (<span class="mono" data-version>v0.1.0</span>). Coba penuh fitur Pro 14 hari tanpa daftar kartu kredit.
+          </p>
+        </div>
+
+        <!-- Embedded Demo Video Player -->
+        <div class="demo-stage" id="demo">
+          <div class="window-bezel">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="window-title mono">RAMku Desktop &mdash; Live Timbangan RS-232</div>
+              <div class="window-status mono">
+                <span class="led-live" aria-hidden="true"></span>
+                COM3 9600
+              </div>
+            </div>
+
+            <div class="video-frame">
+              <video
+                id="demo-video"
+                class="demo-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/poster.png"
+                aria-label="Video demo aplikasi RAMku berdurasi 45 detik"
+              >
+                <source src="assets/ramku-demo-16x9.mp4" type="video/mp4">
+                Browser Anda belum mendukung pemutar video HTML5.
+              </video>
+            </div>
+
+            <div class="video-chapters" aria-label="Lompat ke bagian demo">
+              <span class="chapters-label">Cuplikan cepat:</span>
+              <button type="button" class="chapter-pill is-active" data-seek="0">
+                <span class="mono tabular-nums">0:00</span> Live RS-232
+              </button>
+              <button type="button" class="chapter-pill" data-seek="22">
+                <span class="mono tabular-nums">0:22</span> Potong Talangan
+              </button>
+              <button type="button" class="chapter-pill" data-seek="29">
+                <span class="mono tabular-nums">0:29</span> Struk 58mm
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Fitur Utama -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Dibuat untuk Lapangan</p>
+          <h2 class="section-title">Enam Modul Utama untuk Operasional Peron Harian</h2>
+          <p class="section-desc">
+            Dirancang agar kasir tidak lagi salah ketik angka timbangan, lupa potong bon petani, atau repot merekap buku kas tiap malam.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M7 20h10"></path>
+                <path d="M12 16v4"></path>
+                <path d="M7 10h2l2-3 2 6 2-3h2"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Live Timbangan Digital RS-232</h3>
+            <p class="feature-text">
+              Angka berat masuk otomatis dari indikator <span class="mono-tag">SONIC A28E</span>, <span class="mono-tag">XK3190</span>, <span class="mono-tag">Sayaki</span>, dan <span class="mono-tag">CAS</span>. Tersedia juga mode manual dan simulator saat kabel sedang lepas.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <path d="M6 10h.01"></path>
+                <path d="M10 10h.01"></path>
+                <path d="M14 10h.01"></path>
+                <path d="M18 10h.01"></path>
+                <path d="M8 14h8"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Antrean Truk Pending &amp; Shortcut Kasir</h3>
+            <p class="feature-text">
+              Simpan beberapa truk yang sedang bongkar sekaligus tanpa tertukar. Kasir cukup tekan <kbd>F1</kbd> Bruto, <kbd>F2</kbd> Tara, lalu <kbd>F9</kbd> Selesai langsung dari keyboard.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </div>
+            <h3 class="feature-title">Cetak Struk Thermal 58mm/80mm Langsung</h3>
+            <p class="feature-text">
+              Silent Print ESC/POS langsung ke printer kasir tanpa pop-up dialog Windows. Struk rapi menampilkan bruto, tara, potongan refraksi, potong talangan, hingga sisa bersih.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 11h-6"></path>
+                <path d="M19 8v6"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Piutang Petani Terpadu</h3>
+            <p class="feature-text">
+              Pisahkan talangan yang langsung terpotong otomatis saat timbang dan bon cicilan jangka panjang. Saldo hutang setiap petani langsung terlihat di layar kasir.
+            </p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <line x1="9" y1="8" x2="16" y2="8"></line>
+                <line x1="9" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Kas Dua Buku &amp; Laporan PDF/CSV</h3>
+            <p class="feature-text">
+              Catat arus uang Laci Tunai dan Rekening Bank secara terpisah. Rekap harian maupun bulanan siap ekspor ke PDF A4 untuk dicetak atau Excel CSV untuk pembukuan.
+            </p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">100% Offline SQLite WAL &amp; Auto-Backup</h3>
+            <p class="feature-text">
+              Database lokal SQLite WAL tahan mati lampu mendadak. Backup otomatis terenkripsi <span class="mono-tag">.ramku-backup</span> (AES-256-GCM) mudah disalin ke flashdisk setiap sore.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-tinted" id="harga">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Harga Transparan</p>
+          <h2 class="section-title">Beli Putus. Bayar Sekali, Pakai Selamanya.</h2>
+          <p class="section-desc">
+            Tidak ada biaya langganan bulanan atau potongan per transaksi. Coba dulu gratis 14 hari di komputer peron Anda sebelum membeli lisensi.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Trial -->
+          <article class="pricing-card">
+            <div class="pricing-head">
+              <span class="tier-badge">Evaluasi</span>
+              <h3 class="tier-name">Trial 14 Hari</h3>
+              <p class="tier-tagline">Uji langsung dengan timbangan dan printer di peron Anda.</p>
+            </div>
+
+            <div class="pricing-amount">
+              <span class="price-currency">Rp</span>
+              <span class="price-value tabular-nums">0</span>
+              <span class="price-period">/ 14 hari</span>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Akses seluruh fitur RAMku Pro penuh</li>
+              <li>Tes koneksi timbangan RS-232 &amp; printer thermal</li>
+              <li>Tanpa kartu kredit &amp; tanpa registrasi rumit</li>
+              <li>Data trial tetap utuh saat lanjut aktivasi lisensi</li>
+            </ul>
+
+            <a href="#" class="btn btn-outline btn-block" data-download-link target="_blank" rel="noopener noreferrer">
+              Download Installer Windows
+            </a>
+          </article>
+
+          <!-- Tier 2: Basic (Featured — Tersedia Sekarang) -->
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-head">
+              <span class="tier-badge tier-badge-amber">Tersedia Sekarang</span>
+              <h3 class="tier-name">RAMku Basic</h3>
+              <p class="tier-tagline">Lengkap untuk operasional harian peron: timbang, struk, piutang, kas, laporan, &amp; backup.</p>
+            </div>
+
+            <div class="pricing-amount">
+              <span class="price-currency">Rp</span>
+              <span class="price-value tabular-nums">500.000</span>
+              <span class="price-period">sekali bayar</span>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Live Timbangan RS-232 + Antrean Truk Pending</li>
+              <li>Cetak Struk Thermal 58mm/80mm (Silent Print)</li>
+              <li>Data Petani, Talangan Potong Langsung &amp; Bon Cicilan</li>
+              <li>Kas Dua Buku (Laci Tunai &amp; Rekening Bank)</li>
+              <li>Laporan Harian/Bulanan (PDF A4 &amp; Excel CSV)</li>
+              <li>Auto-Backup Terenkripsi <span class="mono">.ramku-backup</span></li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              data-order-plan="basic"
+            >
+              Pesan Basic via WA
+            </button>
+          </article>
+
+          <!-- Tier 3: Pro (Upcoming / Segera Hadir) -->
+          <article class="pricing-card">
+            <div class="pricing-head">
+              <span class="tier-badge">Segera Hadir (Upcoming)</span>
+              <h3 class="tier-name">RAMku Pro</h3>
+              <p class="tier-tagline">Sedang dikembangkan untuk manajemen peron skala besar. Beli Basic sekarang, cukup bayar selisih saat Pro rilis.</p>
+            </div>
+
+            <div class="pricing-amount">
+              <span class="price-currency">Rp</span>
+              <span class="price-value tabular-nums">800.000</span>
+              <span class="price-period">estimasi sekali bayar</span>
+            </div>
+
+            <ul class="pricing-list">
+              <li><strong>Semua fitur RAMku Basic</strong></li>
+              <li>Modul Gaji Karyawan &amp; Catatan Kasbon</li>
+              <li>Modul Pengiriman TBS ke PKS (DO, Bruto/Netto PKS, Susut)</li>
+              <li>Modul Stok &amp; Penjualan Pupuk Petani</li>
+              <li>Modul Undian &amp; Poin Loyalitas Petani</li>
+              <li>Prioritas Bantuan Setup via WhatsApp</li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-outline btn-block"
+              data-order-plan="pro"
+            >
+              Info Rilis Pro via WA
+            </button>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          1 lisensi berlaku permanen untuk 1 komputer Windows. Pembayaran via Transfer Bank dengan konfirmasi langsung lewat WhatsApp <strong class="mono" data-wa-display>0815-9910-427</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cara Aktivasi -->
+    <section class="section" id="aktivasi">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Mudah &amp; Cepat</p>
+          <h2 class="section-title">Cara Aktivasi Lisensi Permanen dalam 3 Langkah</h2>
+          <p class="section-desc">
+            Tidak perlu teknisi datang ke lokasi. Aktivasi selesai dalam beberapa menit lewat WhatsApp.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num mono tabular-nums">01</span>
+            <h3 class="step-title">Buka Menu Pengaturan di RAMku</h3>
+            <p class="step-text">
+              Setelah install &amp; coba RAMku di komputer Windows Anda, klik menu <strong>Pengaturan</strong> di kiri bawah (atau klik tombol <strong>Trial: 14 Hari</strong> di pojok kanan atas).
+            </p>
+            <div class="step-visual" aria-label="Contoh tampilan menu Pengaturan di aplikasi RAMku">
+              <div class="sv-topbar">
+                <span class="sv-brand">RAMku</span>
+                <span class="sv-trial-pill">Trial: 14 Hari</span>
+              </div>
+              <div class="sv-body-split">
+                <div class="sv-sidebar">
+                  <div class="sv-nav-item">Dashboard</div>
+                  <div class="sv-nav-item">Timbangan TBS</div>
+                  <div class="sv-nav-item">Data Petani</div>
+                  <div class="sv-nav-item sv-nav-target">
+                    <span>⚙ Pengaturan</span>
+                    <span class="sv-callout">← Klik ini</span>
+                  </div>
+                </div>
+                <div class="sv-main-hint">
+                  <div class="sv-skeleton-bar"></div>
+                  <div class="sv-skeleton-card"></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num mono tabular-nums">02</span>
+            <h3 class="step-title">Salin Machine ID &amp; Kirim ke WA</h3>
+            <p class="step-text">
+              Di halaman Pengaturan, klik tombol <strong>Salin</strong> di samping kode <strong>Machine ID</strong>, lalu kirim ke WhatsApp <span class="mono" data-wa-display>0815-9910-427</span> bersama bukti transfer.
+            </p>
+            <div class="step-visual" aria-label="Contoh tampilan kotak Machine ID dan tombol Salin">
+              <div class="sv-label">MACHINE ID PERANGKAT INI</div>
+              <div class="sv-machine-box">
+                <span class="sv-machine-code mono">RMK-7A4F-9C21-B80E</span>
+                <span class="sv-copy-btn">
+                  Salin
+                  <span class="sv-callout sv-callout-top">↓ Klik Salin</span>
+                </span>
+              </div>
+              <div class="sv-wa-hint">
+                <span class="sv-wa-dot">WA</span>
+                <span>Tempel &amp; kirim ke <strong class="mono" data-wa-display>0815-9910-427</strong></span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num mono tabular-nums">03</span>
+            <h3 class="step-title">Tempel Kode Lisensi &amp; Aktifkan</h3>
+            <p class="step-text">
+              Kami kirim kode <span class="mono-tag">RAMKU1...</span> lewat WA. Klik <strong>Masukkan Kunci Lisensi</strong>, tempel kodenya, lalu klik <strong>Aktifkan Lisensi</strong> — langsung aktif permanen!
+            </p>
+            <div class="step-visual" aria-label="Contoh tampilan modal Aktivasi Lisensi RAMku">
+              <div class="sv-label">MASUKKAN KODE LISENSI DARI WA</div>
+              <div class="sv-token-input mono">RAMKU1.eyJsaWNlbnNlX2lkIjoiTElDLTIwMjYi...</div>
+              <div class="sv-action-row">
+                <span class="sv-activate-btn">
+                  Aktifkan Lisensi
+                  <span class="sv-callout sv-callout-right">← Klik ini</span>
+                </span>
+              </div>
+              <div class="sv-success-pill">✓ LISENSI PRO AKTIF PERMANEN (OFFLINE)</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-tinted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <p class="section-kicker">Pertanyaan Umum</p>
+          <h2 class="section-title">Hal yang Sering Ditanyakan Pemilik Peron</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              Apakah RAMku butuh internet saat dipakai menimbang setiap hari?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Tidak. Setelah terpasang dan aktif, RAMku berjalan 100% offline di komputer lokal Anda. Sinyal hilang atau listrik padam mendadak tidak mengganggu pencatatan maupun keamanan database SQLite WAL.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Indikator timbangan digital apa saja yang didukung RAMku?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                RAMku mendukung protokol RS-232 standar dari indikator populer di lapangan seperti SONIC A28E, XK3190, Sayaki, dan CAS melalui kabel serial atau adapter USB-to-Serial. Jika timbangan belum terhubung kabel, kasir tetap bisa menggunakan mode input manual.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Bagaimana jika suatu saat saya ganti komputer atau install ulang Windows?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Cukup simpan file backup <span class="mono-tag">.ramku-backup</span> ke flashdisk sebelum ganti komputer, lalu pulihkan di komputer baru. Untuk pemindahan lisensi ke Machine ID baru, hubungi kami lewat WhatsApp dengan menunjukkan bukti pembelian sebelumnya.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Apakah printer struk biasa 58mm atau 80mm bisa langsung dipakai?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Bisa. Printer thermal USB atau Bluetooth 58mm maupun 80mm yang sudah terpasang drivernya di Windows langsung dikenali RAMku. Mode Silent Print ESC/POS membuat struk tercetak otomatis begitu kasir menekan tombol selesai.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Apakah data yang saya masukkan saat Trial 14 Hari akan hilang setelah beli lisensi?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Tidak hilang. Semua daftar petani, saldo talangan, catatan kas, dan riwayat timbangan selama masa trial tetap tersimpan utuh begitu Anda menempelkan kode lisensi Basic atau Pro.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Apakah ada biaya bulanan atau biaya perpanjangan tahunan?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Tidak ada. Lisensi RAMku bersifat beli putus sekali bayar (Rp 500.000 untuk Basic atau Rp 800.000 untuk Pro). Jika nanti ingin naik dari Basic ke Pro, Anda cukup membayar selisihnya saja.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Band -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="cta-band-title">Siap merapikan timbangan dan pembukuan peron Anda?</h2>
+          <p class="cta-band-desc">
+            Download versi trial 14 hari sekarang atau konsultasikan kebutuhan timbangan Anda langsung lewat WhatsApp.
+          </p>
+        </div>
+        <div class="cta-band-actions">
+          <a href="#" class="btn btn-light btn-lg" data-download-link target="_blank" rel="noopener noreferrer">
+            Download Gratis
+          </a>
+          <button type="button" class="btn btn-outline-light btn-lg" data-order-plan="pro">
+            Pesan Lisensi via WA
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 8h14"></path>
+              <path d="M7 8l-2 7h4l-2-7z"></path>
+              <path d="M17 8l-2 7h4l-2-7z"></path>
+              <path d="M8 21h8"></path>
+            </svg>
+          </span>
+          <span class="brand-name">RAMku</span>
+          <span class="brand-version mono" data-version>v0.1.0</span>
+        </div>
+        <p class="footer-meta">
+          Aplikasi Kasir &amp; Timbangan RAM Sawit Offline untuk Windows 10/11 (64-bit).
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <p class="footer-label">Pemesanan &amp; Bantuan WhatsApp</p>
+        <a href="#" class="footer-wa mono" data-wa-direct target="_blank" rel="noopener noreferrer" data-wa-display>
+          0815-9910-427
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> RAMku. Hak cipta dilindungi.</p>
+      <div class="footer-links">
+        <a href="#fitur">Fitur</a>
+        <a href="#harga">Harga</a>
+        <a href="#aktivasi">Cara Aktivasi</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="#"
+    class="wa-float"
+    data-wa-direct
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp RAMku di 0815-9910-427"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span class="wa-float-text">Chat WA</span>
+  </a>
+
+  <!-- Interactive Order Modal -->
+  <div
+    class="modal-backdrop"
+    id="order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="order-modal-title"
+    hidden
+  >
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Pemesanan Lisensi Permanen</p>
+          <h2 class="modal-title" id="order-modal-title">Pesan RAMku via WhatsApp</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="order-modal-close"
+          aria-label="Tutup jendela pemesanan"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="plan-switcher" role="radiogroup" aria-label="Pilih paket lisensi">
+          <button
+            type="button"
+            class="plan-option is-selected"
+            id="plan-opt-basic"
+            role="radio"
+            aria-checked="true"
+            data-select-plan="basic"
+          >
+            <span class="plan-option-name">RAMku Basic</span>
+            <span class="plan-option-price mono tabular-nums">Rp 500.000</span>
+          </button>
+          <button
+            type="button"
+            class="plan-option"
+            id="plan-opt-pro"
+            role="radio"
+            aria-checked="false"
+            data-select-plan="pro"
+          >
+            <span class="plan-option-name">RAMku Pro</span>
+            <span class="plan-option-price">Segera Hadir</span>
+          </button>
+        </div>
+
+        <form class="order-form" id="order-form" novalidate>
+          <div class="form-field">
+            <label for="input-peron">Nama Peron / RAM <span class="label-opt">(opsional)</span></label>
+            <input
+              type="text"
+              id="input-peron"
+              name="peron"
+              placeholder="Contoh: RAM Sawit Makmur Jaya"
+              autocomplete="organization"
+              maxlength="80"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="input-machine-id">Machine ID <span class="label-opt">(opsional)</span></label>
+            <input
+              type="text"
+              id="input-machine-id"
+              name="machineId"
+              class="mono"
+              placeholder="RMK-XXXX-XXXX-XXXX"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="32"
+            >
+            <p class="field-hint">
+              Bisa dilihat di menu Pengaturan RAMku, atau kosongkan dulu jika belum install.
+            </p>
+          </div>
+
+          <div class="wa-preview-box">
+            <div class="wa-preview-label">Pratinjau Pesan WhatsApp:</div>
+            <pre class="wa-preview-text" id="wa-preview-text"></pre>
+          </div>
+
+          <div class="transfer-note">
+            Pembayaran via Transfer Bank. Setelah bukti transfer dikonfirmasi di WhatsApp, kode lisensi permanen (<span class="mono">RAMKU1...</span>) langsung kami kirimkan.
+          </div>
+
+          <a
+            href="#"
+            id="wa-order-submit"
+            class="btn btn-primary btn-lg btn-block"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Buka WhatsApp &amp; Kirim Pesanan
+          </a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
