@@ -3,20 +3,56 @@
 // =============================================================================
 const WA_NUMBER = "628159910427"; // Tampilan: 0815-9910-427
 const WA_DISPLAY = "0815-9910-427";
-// Tempel URL rilis GitHub Releases (.exe atau /releases/latest) Anda di bawah ini:
-const DOWNLOAD_URL = "https://github.com/ragelardiyan62-bot/ramku-releases/releases/download/v1.1.0/RAMku_1.1.0_x64-setup.exe";
-const VERSION = "v1.1.0";
+const VERSION = "v1.1.1";
+const DOWNLOAD_URL = "https://github.com/ragelardiyan62-bot/ramku-releases/releases/download/v1.1.1/RAMku_1.1.1_x64-setup.exe";
+const ANDROID_DOWNLOAD_URL = "https://github.com/ragelardiyan62-bot/ramku-releases/releases/download/v1.1.1/RAMku_Mobile_1.1.1_android.apk";
 
 const PLANS = {
+  mobile: {
+    name: "RAMku Mobile (Android)",
+    price: "Rp 200.000 (Sekali Bayar / 1 HP)",
+    deviceHint: "Kode Perangkat / Machine ID",
+    upcoming: false,
+  },
   basic: {
-    name: "RAMku Basic",
-    price: "Rp 500.000 (Sekali Bayar)",
+    name: "RAMku Basic (Windows)",
+    price: "Rp 500.000 (Sekali Bayar / 1 PC)",
+    deviceHint: "Machine ID",
     upcoming: false,
   },
   pro: {
-    name: "RAMku Pro",
-    price: "Rp 800.000 (Sekali Bayar)",
+    name: "RAMku Pro (Windows)",
+    price: "Rp 800.000 (Sekali Bayar / 1 PC)",
+    deviceHint: "Machine ID",
     upcoming: false,
+  },
+};
+
+const DEMO_PLATFORMS = {
+  desktop: {
+    src: "assets/ramku-demo-16x9.mp4",
+    poster: "assets/poster.png",
+    windowTitle: "RAMku Desktop: Live Timbangan RS-232",
+    statusText: "COM3 9600",
+    ariaLabel: "Video demo aplikasi RAMku Desktop",
+    chapters: [
+      { seek: 0, time: "0:00", label: "Live RS-232" },
+      { seek: 22, time: "0:22", label: "Potong Hutang" },
+      { seek: 29, time: "0:29", label: "Struk 58mm" },
+    ],
+  },
+  mobile: {
+    src: "assets/ramku-mobile-16x9.mp4",
+    poster: null,
+    windowTitle: "RAMku Mobile: Kasir Sawit Android",
+    statusText: "Bluetooth 58mm",
+    ariaLabel: "Video demo aplikasi RAMku Mobile Android",
+    chapters: [
+      { seek: 4, time: "0:04", label: "Tab Timbang & Sortir" },
+      { seek: 12, time: "0:12", label: "Potong Hutang" },
+      { seek: 19, time: "0:19", label: "Struk BT & WA" },
+      { seek: 27, time: "0:27", label: "Kas 2 Buku" },
+    ],
   },
 };
 
@@ -35,6 +71,10 @@ const PLANS = {
 
   document.querySelectorAll("[data-download-link]").forEach(function (el) {
     el.setAttribute("href", DOWNLOAD_URL);
+  });
+
+  document.querySelectorAll("[data-android-download-link]").forEach(function (el) {
+    el.setAttribute("href", ANDROID_DOWNLOAD_URL);
   });
 
   document.querySelectorAll("[data-wa-direct]").forEach(function (el) {
@@ -81,13 +121,23 @@ const PLANS = {
     });
   }
 
-  // 3. Demo Video Chapter Controls
+  // 3. Demo Platform Switcher & Video Chapter Controls
+  const demoStage = document.getElementById("demo");
   const demoVideo = document.getElementById("demo-video");
-  const chapterButtons = Array.from(
+  const demoWindowTitle = document.getElementById("demo-window-title");
+  const demoStatusText = document.getElementById("demo-window-status-text");
+  const demoChaptersContainer = document.getElementById("demo-chapters");
+  const platformTabs = Array.from(
+    document.querySelectorAll(".platform-tab[data-platform]")
+  );
+
+  let currentPlatform = "desktop";
+  let chapterButtons = Array.from(
     document.querySelectorAll(".chapter-pill[data-seek]")
   );
 
   function setActiveChapter(seconds) {
+    if (chapterButtons.length === 0) return;
     let activeIdx = 0;
     chapterButtons.forEach(function (btn, idx) {
       const target = Number(btn.getAttribute("data-seek") || 0);
@@ -100,18 +150,95 @@ const PLANS = {
     });
   }
 
+  function seekAndPlay(seconds) {
+    if (!demoVideo) return;
+    demoVideo.currentTime = seconds;
+    setActiveChapter(seconds);
+    const playPromise = demoVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        // Autoplay fallback handled silently by native controls
+      });
+    }
+  }
+
+  function renderChapters(chapters) {
+    if (!demoChaptersContainer) return;
+    demoChaptersContainer.innerHTML = "";
+
+    const label = document.createElement("span");
+    label.className = "chapters-label";
+    label.textContent = "Cuplikan cepat:";
+    demoChaptersContainer.appendChild(label);
+
+    chapterButtons = chapters.map(function (ch, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = idx === 0 ? "chapter-pill is-active" : "chapter-pill";
+      btn.setAttribute("data-seek", String(ch.seek));
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "mono tabular-nums";
+      timeSpan.textContent = ch.time;
+
+      btn.appendChild(timeSpan);
+      btn.appendChild(document.createTextNode(" " + ch.label));
+
+      btn.addEventListener("click", function () {
+        seekAndPlay(ch.seek);
+      });
+
+      demoChaptersContainer.appendChild(btn);
+      return btn;
+    });
+  }
+
+  function switchDemoPlatform(platformKey, shouldUpdateSource) {
+    const config = DEMO_PLATFORMS[platformKey] || DEMO_PLATFORMS.desktop;
+    const normalizedKey = DEMO_PLATFORMS[platformKey] ? platformKey : "desktop";
+    currentPlatform = normalizedKey;
+
+    platformTabs.forEach(function (tab) {
+      const isSelected = tab.getAttribute("data-platform") === normalizedKey;
+      tab.classList.toggle("is-active", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+    });
+
+    if (demoWindowTitle) {
+      demoWindowTitle.textContent = config.windowTitle;
+    }
+
+    if (demoStatusText) {
+      demoStatusText.textContent = config.statusText;
+    }
+
+    renderChapters(config.chapters);
+
+    if (demoVideo && shouldUpdateSource !== false) {
+      demoVideo.pause();
+      demoVideo.setAttribute("aria-label", config.ariaLabel);
+
+      if (config.poster) {
+        demoVideo.setAttribute("poster", config.poster);
+      } else {
+        demoVideo.removeAttribute("poster");
+      }
+
+      const sourceEl = demoVideo.querySelector("source");
+      if (sourceEl) {
+        sourceEl.setAttribute("src", config.src);
+      } else {
+        demoVideo.setAttribute("src", config.src);
+      }
+      demoVideo.load();
+    }
+  }
+
   if (demoVideo && chapterButtons.length > 0) {
     chapterButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const seekTo = Number(btn.getAttribute("data-seek") || 0);
-        demoVideo.currentTime = seekTo;
-        setActiveChapter(seekTo);
-        const playPromise = demoVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {
-            // Autoplay fallback handled silently by native controls
-          });
-        }
+        seekAndPlay(seekTo);
       });
     });
 
@@ -119,6 +246,34 @@ const PLANS = {
       setActiveChapter(demoVideo.currentTime);
     });
   }
+
+  platformTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const targetPlatform = tab.getAttribute("data-platform") || "desktop";
+      if (targetPlatform !== currentPlatform) {
+        switchDemoPlatform(targetPlatform, true);
+      }
+    });
+  });
+
+  // Smart URL Parameter (?produk=mobile) or Hash (#mobile)
+  function checkMobileDeepLink(scrollIntoView) {
+    const params = new URLSearchParams(window.location.search);
+    const produkParam = (params.get("produk") || "").trim().toLowerCase();
+    const hashValue = (window.location.hash || "").trim().toLowerCase();
+
+    if (produkParam === "mobile" || hashValue === "#mobile") {
+      switchDemoPlatform("mobile", true);
+      if (scrollIntoView && hashValue === "#mobile" && demoStage) {
+        demoStage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  checkMobileDeepLink(true);
+  window.addEventListener("hashchange", function () {
+    checkMobileDeepLink(true);
+  });
 
   // 4. Interactive Order Modal (WhatsApp Transfer Flow)
   const modal = document.getElementById("order-modal");
@@ -139,24 +294,12 @@ const PLANS = {
     const peronName = inputPeron ? inputPeron.value.trim() : "";
     const machineId = inputMachineId ? inputMachineId.value.trim().toUpperCase() : "";
 
-    if (plan.upcoming) {
-      return [
-        "Halo RAMku, saya tertarik masuk daftar info rilis RAMku Pro:",
-        "",
-        "- Paket: " + plan.name + " (" + plan.price + ")",
-        "- Nama Peron: " + (peronName || "(belum diisi)"),
-        "- Machine ID: " + (machineId || "(belum ada)"),
-        "",
-        "Mohon kabari jika versi Pro sudah rilis (atau info upgrade dari Basic). Terima kasih.",
-      ].join("\n");
-    }
-
     const lines = [
       "Halo RAMku, saya ingin pesan lisensi permanen:",
       "",
       "- Paket: " + plan.name + " (" + plan.price + ")",
       "- Nama Peron: " + (peronName || "(belum diisi)"),
-      "- Machine ID: " + (machineId || "(menyusul setelah install)"),
+      "- " + plan.deviceHint + ": " + (machineId || "(menyusul setelah install)"),
       "",
       "Mohon info nomor rekening untuk transfer bank. Terima kasih.",
     ];

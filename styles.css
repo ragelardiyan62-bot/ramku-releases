@@ -452,6 +452,64 @@ input {
   scroll-margin-top: calc(var(--nav-height) + 20px);
 }
 
+.platform-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.demo-platform-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.platform-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.platform-tab:hover {
+  color: var(--brand-primary);
+  background-color: var(--bg-tinted);
+}
+
+.platform-tab.is-active {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 81, 50, 0.24);
+}
+
+@media (max-width: 520px) {
+  .demo-platform-tabs {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .platform-tab {
+    flex: 1 1 100%;
+    border-radius: var(--radius-sm);
+  }
+}
+
 .window-bezel {
   max-width: 960px;
   margin-inline: auto;
@@ -691,8 +749,38 @@ kbd {
 }
 
 /* ============================================================================
-   Pricing Grid
+   Pricing Grid & Trial Strip
    ============================================================================ */
+.trial-strip {
+  max-width: 840px;
+  margin: 0 auto 28px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-tint);
+  border: 1px solid var(--brand-tint-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.trial-strip svg {
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.trial-strip p {
+  margin: 0;
+}
+
+.trial-strip strong {
+  color: var(--brand-primary);
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -814,6 +902,34 @@ kbd {
   background-size: 11px 11px;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.pricing-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-sub-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.card-sub-link:hover {
+  color: var(--brand-primary-hover);
+  background-color: var(--brand-tint);
 }
 
 .pricing-footnote {
@@ -1088,7 +1204,7 @@ kbd {
 
 .modal-panel {
   width: 100%;
-  max-width: 520px;
+  max-width: 580px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
@@ -1147,9 +1263,15 @@ kbd {
 
 .plan-switcher {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
   margin-bottom: 18px;
+}
+
+@media (min-width: 540px) {
+  .plan-switcher {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .plan-option {
